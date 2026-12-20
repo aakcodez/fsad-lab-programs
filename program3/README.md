@@ -1,71 +1,251 @@
-# Getting Started with Create React App
+# Program 3: Job Aspirant Resume Using React Components & CSS
 
-#(https://sites.google.com/rvce.edu.in/fullstatckapplication-mca261i1/lab-programs/program-3?authuser=1)#
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Design a resume of a job aspirant using React **Class** and **Function** components and style it using CSS.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Aim
+To design and style a resume web application using React.js components (`Resume_Header`, `Resume_Person_Info`, `Education`, `EdTable`, and `EdRow`) and external CSS.
 
-### `npm start`
+## Software Required
+- Node.js & npm
+- React.js (`create-react-app`)
+- VS Code / Ubuntu Terminal
+- Web Browser
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
+- `src/ResumeCreate/Resume_Header.js` — Displays the **Resume Details** heading.
+- `src/ResumeCreate/Resume_Person_Info.js` — Displays Name, Address, Phone No, and email id.
+- `src/ResumeCreate/Education.js` — Contains `Education`, `EdTable`, and `EdRow` components to render the education table using `.map()` and `this.props`.
+- `src/index.js` — Entry point that mounts all three resume components inside `ReactDOM.createRoot`.
+- `src/index.css` — Styles the borders, spacing, colors, and table layout.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Execution Steps
 
-### `npm run build`
+```bash
+npx create-react-app program3
+cd program3
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Step 1: Create the Folder & Component Files
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Open your terminal inside program3 and run:
+Bash
 
-### `npm run eject`
+cd ~/Documents/3rd\ sem/FSAD/fsad-lab-programs/program3
+mkdir -p src/ResumeCreate
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. src/ResumeCreate/Education.js
+Bash
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+cat << 'EOF' > src/ResumeCreate/Education.js
+import React from "react";
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+class EdTable extends React.Component {
+  render() {
+    const education = [
+      {
+        id: 1,
+        name: "National Public School",
+        place: "Bengaluru",
+        stddeg: "10th",
+        grade: "A+",
+      },
+      {
+        id: 2,
+        name: "Indian Institute of Science",
+        place: "Bengaluru",
+        stddeg: "under grade",
+        grade: "9.8",
+      },
+    ];
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+    const edudetails = education.map((educ) => (
+      <EdRow
+        key={educ.id}
+        id={educ.id}
+        name={educ.name}
+        place={educ.place}
+        stddeg={educ.stddeg}
+        grade={educ.grade}
+      />
+    ));
 
-## Learn More
+    return (
+      <table>
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>place</th>
+            <th>education</th>
+            <th>grade</th>
+          </tr>
+        </thead>
+        <tbody>{edudetails}</tbody>
+      </table>
+    );
+  }
+}
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+class EdRow extends React.Component {
+  render() {
+    return (
+      <tr>
+        <td>{this.props.id}</td>
+        <td>{this.props.name}</td>
+        <td>{this.props.place}</td>
+        <td>{this.props.stddeg}</td>
+        <td>{this.props.grade}</td>
+      </tr>
+    );
+  }
+}
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+class Education extends React.Component {
+  render() {
+    return (
+      <section>
+        <EdTable />
+      </section>
+    );
+  }
+}
 
-### Code Splitting
+export default Education;
+EOF
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. src/ResumeCreate/Resume_Header.js
+Bash
 
-### Analyzing the Bundle Size
+cat << 'EOF' > src/ResumeCreate/Resume_Header.js
+import React from "react";
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+class Resume_Header extends React.Component {
+  render() {
+    return <h1>Resume Details</h1>;
+  }
+}
 
-### Making a Progressive Web App
+export default Resume_Header;
+EOF
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+3. src/ResumeCreate/Resume_Person_Info.js
+Bash
 
-### Advanced Configuration
+cat << 'EOF' > src/ResumeCreate/Resume_Person_Info.js
+import React from "react";
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+class Resume_Person_Info extends React.Component {
+  render() {
+    return (
+      <div>
+        <div>
+          Name : <p>Prashanth K</p>
+        </div>
+        <br />
+        <div>
+          Address : <p>Kengeri</p>
+        </div>
+        <br />
+        <div>
+          Phone No : <p>1234567890</p>
+        </div>
+        <br />
+        <div>
+          email id : <p>prashanthk@rvce.edu.in</p>
+        </div>
+      </div>
+    );
+  }
+}
 
-### Deployment
+export default Resume_Person_Info;
+EOF
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+4. src/index.js
+Bash
 
-### `npm run build` fails to minify
+cat << 'EOF' > src/index.js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import Resume_Header from './ResumeCreate/Resume_Header';
+import Resume_Person_Info from './ResumeCreate/Resume_Person_Info';
+import Education from './ResumeCreate/Education';
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <Resume_Header />
+    <Resume_Person_Info />
+    <Education />
+  </React.StrictMode>
+);
+EOF
+
+5. src/index.css (Matches the Output Screenshot)
+Bash
+
+cat << 'EOF' > src/index.css
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+#root {
+  border: 2px solid #9999ff;
+  padding: 15px;
+  display: inline-block;
+}
+
+div > div {
+  border: 1px solid blue;
+  padding: 8px;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+p {
+  border: 1px solid green;
+  padding: 4px 8px;
+  margin: 0 0 0 6px;
+  display: inline-block;
+}
+
+table {
+  border: 3px solid blue;
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin-top: 10px;
+}
+
+th {
+  background-color: blueviolet;
+  color: cyan;
+  border: 2px solid cyan;
+  padding: 6px 12px;
+}
+
+td {
+  background-color: blueviolet;
+  color: yellow;
+  border: 2px solid yellow;
+  padding: 6px 12px;
+  text-align: center;
+}
+EOF
+
+##Step 2: Run the App
+Bash
+
+npm start
+
+Your browser will open http://localhost:3000 showing Resume Details, the personal info boxes, and the styled Education table
+.
+
+
