@@ -1,70 +1,171 @@
-# Getting Started with Create React App
+# Program 5: React Registration Form with Regex Validation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Design and implement a React Form that collects user input for **name**, **email**, and **password**, and validates the form using **Regular Expressions**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Aim
+To build a controlled React registration form that captures user input (`name`, `email`, `password`) and performs client-side validation using Regular Expressions (`/\S+@\S+\.\S+/`).
 
-### `npm start`
+## Software Required
+- Node.js & npm
+- React.js (`create-react-app`)
+- VS Code / Ubuntu Terminal
+- Web Browser
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
+- `src/RegistrationForm.js`: Stateful class component managing form inputs, validation logic (`validate()`), error messages, and form submission (`handleSubmit`).
+- `src/index.js`: Mounts `RegistrationForm` into `#root`.
+- `src/index.css`: Styles the container, inputs, and submit button.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Validation Rules
+- **Name:** Required; must be at least 3 characters long.
+- **Email:** Required; must match the regular expression `/\S+@\S+\.\S+/`.
+- **Password:** Required; must be at least 8 characters long.
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Execution Steps
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+cd program5
+npm install
+npm start
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+##Step 1: Set Up the Project FolderIf you don't already have program5 created, run:Bashcd ~/Documents/3rd\ sem/FSAD/fsad-lab-programs
+npx create-react-app program5
+cd program5
+(If program5 already exists in your repo, just cd into it.)Step 2: Create src/RegistrationForm.jsBashcat << 'EOF' > src/RegistrationForm.js
+import React from "react";
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+class RegistrationForm extends React.Component {
+  state = {
+    name: "",
+    email: "",
+    password: "",
+    errors: {}
+  };
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+  validate() {
+    const errors = {};
+    if (!this.state.name) {
+      errors.name = "Name is required";
+    } else if (this.state.name.length < 3) {
+      errors.name = "Name must be at least 3 letters";
+    }
+    if (!this.state.email) {
+      errors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(this.state.email)) {
+      errors.email = "Email is invalid";
+    }
+    if (!this.state.password) {
+      errors.password = "Password is required";
+    } else if (this.state.password.length < 8) {
+      errors.password = "Password must be at least 8 letters";
+    }
+    this.setState({ errors });
+    return Object.keys(errors).length === 0;
+  }
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+  handleChange = (e) => {
+    this.setState({ [e.target.name]: e.target.value });
+  };
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+  handleSubmit = (e) => {
+    e.preventDefault();
+    if (this.validate()) {
+      alert("Form submitted!");
+      // Reset form or further action
+      this.setState({ name: "", email: "", password: "", errors: {} });
+    }
+  };
 
-## Learn More
+  render() {
+    const { name, email, password, errors } = this.state;
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    return (
+      <div>
+        <h1>Registration form for USER Input:</h1>
+        <form onSubmit={this.handleSubmit}>
+          <input
+            name="name"
+            placeholder="Name"
+            value={name}
+            onChange={this.handleChange}
+          />
+          <div>{errors.name}</div>
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+          <input
+            name="email"
+            placeholder="Email"
+            value={email}
+            onChange={this.handleChange}
+          />
+          <div>{errors.email}</div>
 
-### Code Splitting
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={this.handleChange}
+          />
+          <div>{errors.password}</div>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    );
+  }
+}
 
-### Analyzing the Bundle Size
+export default RegistrationForm;
+EOF
+Step 3: Update src/index.js & src/index.cssPoint src/index.js to RegistrationForm and add basic border/layout styling matching the expected output screenshot:   Bashcat << 'EOF' > src/index.js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import RegistrationForm from './RegistrationForm';
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <RegistrationForm />
+  </React.StrictMode>
+);
+EOF
+Bashcat << 'EOF' > src/index.css
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
 
-### Making a Progressive Web App
+#root {
+  border: 1px solid blue;
+  padding: 15px;
+  display: inline-block;
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-### Advanced Configuration
+input {
+  padding: 4px 6px;
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+button {
+  padding: 4px 12px;
+  cursor: pointer;
+}
+EOF
+##Step 4: Run the AppBashnpm start
+Expected Output (http://localhost:3000):Displays Registration form for USER Input: with Name, Email, Password fields and a Register button.   Submitting empty or invalid inputs displays inline error messages ("Name is required", "Name must be at least 3 letters", "Email is invalid", "Password must be at least 8 letters").   Entering valid values triggers an alert Form submitted! and clears the form.
